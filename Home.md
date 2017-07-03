@@ -31,24 +31,24 @@ You can now execute commands by calling the dispatch method and passing a comman
 defaultCommandManager.Dispatch("/hello", null);
 ````
 
-### Define OneTimeCommands
+### Define Commands as methods
 
-If you want to write your command code in a simple method, you can use OneTimeCommands. They are executed after each call and are then finished.
+If you want to write your command code in a simple method, you can use the CommandAttribute on a method. They are executed after each call and are then finished.
 
 ````csharp
-[OneTimeCommand("/hello")]
-dynamic Hello(object[] arg)
+[Command("/hello")]
+static dynamic Hello(object[] arg)
 {
   Console.WriteLine("Hello");
   return null;
 }
 ````
 
-Use the OneTimeCommand attribute and give it a tag. In order for your command to work, the return type, the parameter type, and the type of the tag must be identical to that of the manager.
+Use the Command attribute and give it a tag. In order for your command to work, the return type, the parameter type, and the type of the tag must be identical to that of the manager.
 
 For the Default command manager, this is: tag = string, parameter = object [], return = dynamic
 
-The code of this method is now executed when the dispatch method receives a string with the content "/ hello"
+The code of this method is now executed when the dispatch method receives a string with the content "/hello"
 
 ### Define complex commands
 
@@ -66,7 +66,7 @@ public class TimeCommand : Command<object[]>
 }
 ````
 
-The manager now gets a string with the content "/ time", an object of this class is created and the main method is executed.
+The manager now gets a string with the content "/time", an object of this class is created and the main method is executed.
 
 You want it even more complex? No problem define methods with the DispatchOder attribute in your class
 
@@ -88,3 +88,6 @@ public class TimeCommand : Command<object[]>
 }
 ````
 At each Dispatch the next method is lined up and executed. If another method exists, the object waits for the next dispatch. Only when no other methods are left will object discarded and a new generated.
+
+---
+That was not complex enough for you? Then read the pages on the topic of customizing the CommandManager or write A completely own custom CommandManager.
